@@ -9,14 +9,13 @@ export const audioName = (app, code, ext = "m4a") => `${app.meta.as_of}_${code}.
 export function detectAudio(app, code) {
   if (!detected.has(code)) {
     detected.set(code, (async () => {
-      for (const ext of ["m4a", "mp3", "wav"]) {
+      const found = await Promise.all(["m4a", "mp3", "wav"].map(async (ext) => {
         const url = `audio/${audioName(app, code, ext)}`;
         try {
-          const r = await fetch(url, { method: "HEAD" });
-          if (r.ok) return url;
-        } catch { /* 다음 후보 */ }
-      }
-      return null;
+          return (await fetch(url, { method: "HEAD" })).ok ? url : null;
+        } catch { return null; }
+      }));
+      return found.find(Boolean) || null;
     })());
   }
   return detected.get(code);

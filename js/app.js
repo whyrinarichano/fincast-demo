@@ -67,8 +67,11 @@ async function boot() {
   }
   const app = getApp();
   // 오디오가 있는 종목을 앞에 둔다. 나머지는 원래 순서를 지킨다
-  const has = new Map(await Promise.all(app.stocks.map(async (s) => [s.code, Boolean(await detectAudio(app, s.code))])));
-  app.stocks.sort((a, b) => has.get(b.code) - has.get(a.code));
+  // 확인이 1.5초 넘게 걸리면 그때까지 찾은 것만 반영하고 화면부터 그린다
+  const has = new Set();
+  const checks = Promise.all(app.stocks.map(async (s) => { if (await detectAudio(app, s.code)) has.add(s.code); }));
+  await Promise.race([checks, new Promise((done) => setTimeout(done, 1500))]);
+  app.stocks.sort((a, b) => has.has(b.code) - has.has(a.code));
   const asof = document.getElementById("asof");
   asof.textContent = `${app.meta.as_of} 종가 기준`;
   asof.title = `수집 시각 ${app.meta.collected_at}`;
