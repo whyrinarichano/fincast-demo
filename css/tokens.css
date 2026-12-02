@@ -1,0 +1,28 @@
+/* 흰 배경 화면. 연합인포맥스 뉴스에서 실측한 파랑(#2F69CA, #446DC5, #38AAFF)과 글자색 #1E1E1E를 따른다 */
+:root {
+  --bg: #ffffff;
+  --bar: #ffffff;
+  --panel: #ffffff;
+  --raise: #edf3fc;
+  --line: #e2e7ef;
+  --line-2: #c6d0de;
+  --text: #1e1e1e;
+  --text-2: #4a5260;
+  --text-3: #667080;
+  --brand: #2f69ca;
+  --brand-hi: #2557ad;
+  --accent: #2f69ca;
+  --accent-bg: rgba(47, 105, 202, .11);
+  --up: #d92d2d;
+  --down: #1f6fe0;
+  --rev: #a3b8d6;
+  --r: 14px;
+  --r-s: 6px;
+  --top: 60px;
+  --chat: 400px;
+  --body: #2f3540;
+  --ma20: #e08600;
+  --ma60: #7a5cc0;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
