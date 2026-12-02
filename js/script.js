@@ -63,7 +63,6 @@ export function buildStockScript(app, code, { appendix = true, tables = true } =
 
   section("watch");
   L.push("## 마무리", "", `${st.name}의 뉴스, 주가, 펀더멘털을 ${asOf} 기준 데이터로 정리했습니다. 투자 권유가 아닙니다.`, "");
-  if (st.analysis) L.push("해석은 개발 단계에서 Claude가 수치와 기사 제목만 보고 작성했습니다. 기사 본문은 읽지 않았습니다.", "");
   if (appendix) {
     L.push("## 근거 대조표 (낭독하지 않음)", "", "| 문장 ID | 근거 ID |", "|---|---|");
     for (const [id, ev] of used) L.push(`| ${id} | ${ev.join(", ")} |`);

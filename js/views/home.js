@@ -5,7 +5,6 @@ import { renderSentence, makeNotes, noteTag, setFocusHandler, flash, markPressed
 import { sparkline, areaChart } from "../chart.js";
 import { detectAudio } from "../audio.js";
 
-const NOTICE = "해석은 개발 단계에서 Claude가 수치와 기사 제목만 보고 작성했습니다. 기사 본문은 읽지 않았고 투자 판단은 담지 않습니다.";
 
 function marketPanel(app, notes) {
   const host = h("div");
@@ -92,7 +91,6 @@ export function render(root, params) {
       episodeCard(app),
     ),
     h("section", { class: "reads" }, cols.map((c) => h("div", { class: "read" }, h("h2", null, c.label), c.sentences.map((x) => renderSentence(x, { notes }))))),
-    an ? h("p", { class: "fine" }, NOTICE) : null,
     h("section", { class: "block" },
       h("div", { class: "sec-head" }, h("h2", null, "오늘의 종목"), h("span", null, "행을 누르면 종목 스튜디오가 열립니다. 추이 색은 20거래일 등락 방향입니다.")),
       app.stocks.length ? stockTable(app) : h("p", { class: "state" }, "수집된 종목이 없습니다")),

@@ -8,7 +8,6 @@ import { mountAudioSlot, audioName } from "../audio.js";
 
 // 종목을 바꿔도 사용자가 고른 보기 설정은 유지한다
 const state = { range: "3m", ma20: true, ma60: false, appendix: true, tables: true };
-const NOTICE = "해석은 개발 단계에서 Claude가 수치와 기사 제목만 보고 작성했습니다. 기사 본문은 읽지 않았고 투자 판단은 담지 않습니다.";
 const STEPS = ["news", "price", "fundamental", "watch"];
 const PRICE_KEYS = ["chg5d", "chg20d", "gap_ma20", "rsi14", "vol_ratio", "from_high52"];
 const FUND_KEYS = ["q_op_yoy", "q_rev_yoy", "roe", "debt", "per", "pbr"];
@@ -29,8 +28,7 @@ function rail(stock, script) {
   return h("aside", { class: "rail" },
     h("h2", null, "종목"),
     h("nav", { class: "rail-list", "aria-label": "종목 선택" }, getStocks().map((s) => h("a", { href: `#/stock/${s.code}${script ? "?tab=script" : ""}`, "aria-current": s.code === stock.code ? "true" : null },
-      h("span", { class: "rl-name" }, s.name), h("span", { class: "rl-price" }, comma(s.close)), h("span", { class: `rl-chg ${dir(s.chg)}` }, `${arrow(s.chg)} ${pct(s.chg_pct)}`)))),
-    stock.analysis ? h("p", { class: "fine" }, NOTICE) : null);
+      h("span", { class: "rl-name" }, s.name), h("span", { class: "rl-price" }, comma(s.close)), h("span", { class: `rl-chg ${dir(s.chg)}` }, `${arrow(s.chg)} ${pct(s.chg_pct)}`)))));
 }
 
 function metrics(stock, keys, notes) {
