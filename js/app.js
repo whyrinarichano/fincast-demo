@@ -5,6 +5,7 @@ import { comma, pct, dir, arrow } from "./format.js";
 import { setFocusHandler } from "./evidence.js";
 import { detectAudio } from "./audio.js";
 import { initChat, setChatOpen, toggleChat, isOpenSaved, setChatContext, ask } from "./chat-panel.js";
+import { startTour } from "./tour.js";
 
 const main = document.getElementById("main");
 
@@ -55,6 +56,8 @@ async function show() {
   // 캡처와 공유용: ?chat=1 은 패널을 열고, ?ask=질문1|질문2 는 차례로 물어본다
   if (params.chat === "1" || params.ask) setChatOpen(true, false);
   if (params.ask) ask(params.ask.split("|"));
+  // 공유용: ?tour=1 은 튜토리얼을 연 채로 시작한다
+  if (params.tour === "1") startTour();
 }
 
 async function boot() {
@@ -78,6 +81,7 @@ async function boot() {
   renderTicker(app);
   initChat(document.getElementById("chat"));
   document.getElementById("chat-toggle").addEventListener("click", toggleChat);
+  document.getElementById("tour-start").addEventListener("click", startTour);
   setChatOpen(isOpenSaved(), false);
   window.addEventListener("hashchange", show);
   show();
