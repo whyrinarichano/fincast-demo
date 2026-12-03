@@ -10,7 +10,7 @@ const asked = () => document.querySelectorAll(".chat .msg.user").length;
 const SCENES = [
   {
     title: "장이 끝났습니다",
-    story: "오늘 저녁 방송의 진행자는 당신입니다. 첫 질문은 늘 같습니다. 오늘 시장은 어땠을까요?",
+    story: "오늘 분석 업데이트는 당신이 맡았습니다. 첫 질문은 늘 같습니다. 오늘 시장은 어땠을까요?",
     tasks: [
       { text: "시장 지표를 하나 골라 누르세요", spot: [".mk-tabs"], hit: ".mk-tab", home: () => "#/" },
       { text: "문장 끝의 작은 번호를 누르세요", spot: ['.reads .fn[data-ev^="m-"]', ".reads .fn"], hit: ".reads .fn", home: () => "#/" },
@@ -18,8 +18,8 @@ const SCENES = [
     done: "번호는 그 문장의 근거입니다. 누르면 근거 수치나 기사가 있는 곳을 보여줍니다.",
   },
   {
-    title: "오늘의 주인공을 고릅니다",
-    story: "시장 분위기는 잡혔습니다. 이제 방송에서 다룰 종목 하나가 필요합니다.",
+    title: "오늘 볼 종목을 고릅니다",
+    story: "시장 분위기는 잡혔습니다. 이제 자세히 분석할 종목 하나를 고릅니다.",
     tasks: [
       { text: "위 메뉴에서 종목 스튜디오를 누르세요", spot: ['.nav [data-nav="stock"]'] },
       { text: "종목 목록에서 하나를 고르세요", spot: [".rail-list"], hit: ".rail-list a", home: () => "#/stock" },
@@ -36,8 +36,8 @@ const SCENES = [
     done: "기간을 바꾸면 같은 종가도 다르게 보입니다. 20일선과 60일선도 켜고 끌 수 있습니다.",
   },
   {
-    title: "청취자처럼 묻습니다",
-    story: "청취자가 물을 만한 것을 먼저 물어봅니다. 답에도 근거가 붙습니다.",
+    title: "궁금한 것을 묻습니다",
+    story: "분석을 읽다 생긴 궁금한 점을 물어봅니다. 답에도 근거가 붙습니다.",
     enter: () => setChatOpen(false),
     tasks: [
       { text: "질문하기를 누르세요", spot: ["#chat-toggle"] },
@@ -46,14 +46,14 @@ const SCENES = [
     done: "수집한 데이터 안에서만 찾아 답합니다. LLM은 호출하지 않습니다.",
   },
   {
-    title: "방송을 켭니다",
-    story: "준비가 끝났습니다. 지금까지 본 분석이 그대로 방송 원고가 됩니다.",
+    title: "원고와 오디오로 확인합니다",
+    story: "마지막 장면입니다. 지금까지 본 분석이 원고로 정리되어 있습니다.",
     enter: () => setChatOpen(false),
     tasks: [
       { text: "원고와 오디오를 누르세요", spot: ['.mode a[href*="tab=script"]'], home: () => stockHash() },
       { text: "재생 버튼을 누르세요", alt: "이 종목은 오디오 준비 중입니다. 대신 복사하기로 원고를 가져가세요", spot: [".script-side button.play-btn", ".script-side .side-actions .btn-line"], home: () => stockHash("?tab=script") },
     ],
-    done: "첫 방송 준비를 마쳤습니다. 다른 종목도 같은 순서로 준비할 수 있습니다.",
+    done: "오늘의 분석 업데이트를 모두 살펴봤습니다. 다른 종목도 같은 순서로 볼 수 있습니다.",
   },
 ];
 
@@ -81,8 +81,8 @@ function draw() {
   if (intro) {
     card.replaceChildren(close,
       h("p", { class: "tour-no" }, "튜토리얼"),
-      h("h2", { tabindex: "-1" }, "장 마감 후, 첫 방송"),
-      h("p", { class: "tour-story" }, "오늘 저녁 증시 방송을 맡았는데 원고가 아직 없습니다. 다섯 장면을 직접 눌러 보며 준비해 보세요."),
+      h("h2", { tabindex: "-1" }, "장 마감 후 분석 업데이트"),
+      h("p", { class: "tour-story" }, "장이 끝나고 오늘 종가 기준으로 분석을 업데이트할 시간입니다. 다섯 장면을 직접 눌러 보며 따라가 보세요."),
       h("div", { class: "tour-act" }, button("시작하기", "btn-primary", () => go(0))));
     return;
   }
