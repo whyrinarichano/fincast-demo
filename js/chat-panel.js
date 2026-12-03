@@ -36,8 +36,16 @@ function suggestions() {
 function renderStart() {
   startBox.replaceChildren(
     h("p", { class: "chat-hint" }, "이런 질문을 해볼 수 있습니다."),
-    ...suggestions().map((q) => h("button", { class: "suggest", type: "button", onclick: () => send(q) }, q)),
+    ...suggestions().map((q) => h("button", { class: "suggest", type: "button", "data-q": q, onclick: () => send(q) }, q)),
   );
+}
+
+// 대화가 이미 있어도 지금 화면에 맞는 추천 질문을 맨 아래에 다시 보여준다
+export function suggestHere() {
+  renderStart();
+  startBox.hidden = false;
+  list.append(startBox);
+  scrollEnd();
 }
 
 export function setChatContext(code) {
@@ -125,4 +133,10 @@ export function initChat(el) {
     ),
   );
   renderStart();
+  aside.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.isComposing) return;
+    e.stopPropagation();
+    setChatOpen(false);
+    document.getElementById("chat-toggle").focus();
+  });
 }

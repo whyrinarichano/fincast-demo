@@ -5,7 +5,7 @@ import { comma, pct, dir, arrow } from "./format.js";
 import { setFocusHandler } from "./evidence.js";
 import { detectAudio } from "./audio.js";
 import { initChat, setChatOpen, toggleChat, isOpenSaved, setChatContext, ask } from "./chat-panel.js";
-import { startTour } from "./tour.js";
+import { startTour, welcome } from "./tour.js";
 
 const main = document.getElementById("main");
 
@@ -84,7 +84,9 @@ async function boot() {
   document.getElementById("tour-start").addEventListener("click", startTour);
   setChatOpen(isOpenSaved(), false);
   window.addEventListener("hashchange", show);
-  show();
+  await show();
+  // 공유 주소로 특정 화면에 들어온 사람에게는 묻지 않는다
+  if (/^#?\/?$/.test(location.hash)) welcome();
 }
 
 boot();
